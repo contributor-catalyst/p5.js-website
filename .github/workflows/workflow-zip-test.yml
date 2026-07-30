@@ -1,0 +1,23 @@
+name: Zip tutorial images
+
+on:
+  workflow_dispatch:
+
+jobs:
+  zip-images:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Create tutorial images ZIP
+        working-directory: public/images/tutorials
+        run: zip -r "$GITHUB_WORKSPACE/tutorial-images.zip" .
+
+      - name: Upload tutorial images ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          name: tutorial-images
+          path: tutorial-images.zip
+          if-no-files-found: error
