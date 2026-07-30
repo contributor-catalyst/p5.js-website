@@ -1,7 +1,11 @@
 name: Zip tutorial images
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+        - workflows-testing
+
+
 
 jobs:
   zip-images:
