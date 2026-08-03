@@ -79,3 +79,38 @@ To update the content on the p5.js website following a new release of p5.js, you
 ## Search Indices Build Script
 
 `npm run build:search` generates metadata about the content of the website so the search functionality can show relevant results. This script should usually be run after any of the above scripts are run.
+
+## Offline Reference Packaging Script
+
+`npm run package:offline-reference -- --input-dir <prepared-directory>` packages a prepared offline reference directory into a ZIP artifact and writes a manifest plus build reports.
+
+This script is intentionally decoupled from `build:reference`. It expects a prepared directory produced by upstream extraction and sanitization stages.
+
+Arguments:
+
+- `--input-dir` (required): prepared directory to package
+- `--output-dir` (optional): output root for artifacts. Default: `temp/offline-reference`
+- `--zip-name` (optional): ZIP file name. Default: `offline-reference.zip`
+- `--target-bytes` (optional): compressed size target in bytes. Default: `15728640` (15 MiB)
+- `--fail-on-oversize` (optional): fail the command if compressed ZIP is over target
+
+Example commands:
+
+```sh
+npm run package:offline-reference -- --input-dir ./temp/prepared/offline-reference
+```
+
+```sh
+npm run package:offline-reference -- --input-dir ./temp/prepared/offline-reference --output-dir ./temp/offline-reference --zip-name p5-offline-reference.zip --target-bytes 15728640
+```
+
+```sh
+npm run package:offline-reference:check-size -- --input-dir ./temp/prepared/offline-reference --target-bytes 15728640
+```
+
+Generated outputs are written under `temp/offline-reference` by default:
+
+- `zips/*.zip`
+- `manifests/*.manifest.json`
+- `reports/*.report.json`
+- `reports/*.report.txt`
